@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ward End Pharmacy — Website Rebuild Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFAF6;
+    --ink:#16201C;
+    --muted:#586259;
+    --line:#CBDDCF;
+    --evergreen:#14463B;
+    --teal:#0F3D3A;
+    --brass:#A97C32;
+    --sage:#E6EFE7;
+    --sage-2:#F0F5F0;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-0.01em;}
+
+  /* ---- top bar ---- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,250,246,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .row{max-width:var(--maxw);margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;}
+  .brandmark{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:.02em;}
+  .brandmark .dot{width:11px;height:11px;border-radius:50%;background:var(--evergreen);box-shadow:0 0 0 4px var(--sage);}
+  .navlinks{display:flex;gap:20px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+  .navlinks a{color:inherit;text-decoration:none;white-space:nowrap;}
+  .navlinks a:hover{color:var(--evergreen);}
+  @media(max-width:720px){.navlinks{display:none;}}
+
+  /* ---- hero ---- */
+  .hero{padding:88px 0 64px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:600;}
+  .hero h1{font-size:clamp(40px,7vw,68px);margin:20px 0 0;}
+  .hero h1 em{font-style:italic;color:var(--evergreen);}
+  .hero .lede{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:620px;margin:24px 0 0;line-height:1.55;}
+  .meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);font-size:13.5px;}
+  .meta .k{text-transform:uppercase;letter-spacing:.1em;font-size:11px;color:var(--muted);margin-bottom:3px;}
+  .meta .v{font-weight:600;}
+
+  /* ---- section scaffolding ---- */
+  section{padding:62px 0;border-bottom:1px solid var(--line);}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px;}
+  .sec-no{font-family:"Space Grotesk",monospace;font-size:13px;color:var(--brass);font-weight:500;letter-spacing:.04em;padding-top:6px;}
+  section h2{font-size:clamp(28px,4vw,40px);margin:0;}
+  .sec-sub{color:var(--muted);max-width:640px;margin:14px 0 34px;font-size:16px;}
+  p{margin:0 0 16px;}
+  p.tight{margin-bottom:10px;}
+  strong{font-weight:600;}
+  .accent{color:var(--evergreen);font-weight:600;}
+
+  /* ---- callout / finding cards ---- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;}
+  .card h3{font-size:19px;margin:0 0 8px;}
+  .card p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.55;}
+  .card.warn{border-left:3px solid var(--brass);}
+  .card.good{border-left:3px solid var(--evergreen);}
+
+  .stack-note{
+    background:var(--sage);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin:26px 0 0;font-size:15px;
+  }
+  .stack-note b{color:var(--evergreen);}
+
+  /* ---- services ledger ---- */
+  .ledger{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-top:6px;}
+  .ledger-group{padding:6px 0;}
+  .ledger-group + .ledger-group{border-top:1px solid var(--line);}
+  .ledger-title{font-family:"Space Grotesk",sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:14px 20px 6px;}
+  .lrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 20px;border-top:1px solid var(--sage-2);}
+  .lrow:first-of-type{border-top:none;}
+  .lrow .name{font-size:15px;}
+  .pill{font-size:11px;letter-spacing:.03em;font-weight:600;padding:4px 10px;border-radius:100px;white-space:nowrap;}
+  .pill.live{background:#E3F0E6;color:#1B5E3A;}
+  .pill.confirm{background:#F6EBD4;color:#8A6516;}
+  .pill.decide{background:#EDE7F1;color:#6A4A86;}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:12.5px;color:var(--muted);}
+  .legend span{display:inline-flex;align-items:center;gap:7px;}
+  .legend i{width:11px;height:11px;border-radius:50%;display:inline-block;}
+
+  /* ---- question blocks ---- */
+  .qblock{margin-top:26px;}
+  .qblock h3{font-size:18px;margin:0 0 4px;display:flex;align-items:center;gap:10px;}
+  .qblock h3 .tag{font-family:"Space Grotesk",monospace;font-size:11px;color:#fff;background:var(--evergreen);padding:3px 8px;border-radius:6px;letter-spacing:.04em;}
+  ul.q{list-style:none;padding:0;margin:10px 0 0;}
+  ul.q li{position:relative;padding:8px 0 8px 26px;border-top:1px solid var(--sage-2);font-size:15px;color:#2a332d;}
+  ul.q li:first-child{border-top:none;}
+  ul.q li::before{content:"?";position:absolute;left:0;top:8px;font-family:"Space Grotesk",monospace;font-weight:600;color:var(--brass);}
+
+  /* ---- checklist ---- */
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0 0;}
+  ol.steps li{position:relative;padding:16px 0 16px 52px;border-top:1px solid var(--line);}
+  ol.steps li:first-child{border-top:none;}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;background:var(--evergreen);color:#fff;font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:center;}
+  ol.steps li b{display:block;font-size:16px;margin-bottom:2px;}
+  ol.steps li span{font-size:14.5px;color:var(--muted);}
+
+  .flag{background:#fff;border:1px solid var(--brass);border-left:4px solid var(--brass);border-radius:12px;padding:18px 20px;margin:24px 0;font-size:15px;}
+  .flag b{color:#8A6516;}
+
+  /* ---- roadmap ---- */
+  .phase{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line);}
+  .phase:first-of-type{border-top:none;}
+  .phase .when{font-family:"Space Grotesk",sans-serif;font-size:13px;color:var(--brass);font-weight:500;}
+  .phase .when small{display:block;color:var(--muted);font-weight:400;margin-top:2px;letter-spacing:.02em;}
+  .phase h3{font-size:18px;margin:0 0 5px;}
+  .phase p{font-size:14.5px;color:var(--muted);margin:0;}
+  @media(max-width:560px){.phase{grid-template-columns:1fr;gap:6px;}}
+
+  /* ---- architecture ---- */
+  .arch{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
+  @media(max-width:640px){.arch{grid-template-columns:1fr;}}
+  .arch .box{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;}
+  .arch .box.ours{background:var(--evergreen);color:#fff;border-color:var(--evergreen);}
+  .arch .box.ours h3{color:#fff;}
+  .arch .box.ours p{color:rgba(255,255,255,.82);}
+  .arch .box h3{font-size:17px;margin:0 0 8px;}
+  .arch .box p{font-size:14px;color:var(--muted);margin:0;}
+  .arch .box .tagline{font-family:"Space Grotesk",sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;opacity:.7;}
+
+  /* ---- branding directions ---- */
+  .brand-dir{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:24px;background:#fff;}
+  .brand-mock{padding:34px 30px 30px;position:relative;}
+  .brand-mock .nav{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:34px;opacity:.85;}
+  .brand-mock .logo{font-weight:700;letter-spacing:.01em;}
+  .brand-mock .navset{display:flex;gap:14px;font-size:11px;}
+  .brand-mock h3.bh{font-size:clamp(26px,4.4vw,40px);line-height:1.08;margin:0 0 14px;max-width:90%;}
+  .brand-mock p.bp{font-size:14.5px;max-width:80%;margin:0 0 22px;opacity:.85;}
+  .brand-btns{display:flex;gap:12px;flex-wrap:wrap;}
+  .bbtn{font-size:13px;font-weight:600;padding:11px 18px;border-radius:10px;}
+  .bbtn.ghost{background:transparent;border:1.5px solid currentColor;}
+  .brand-spec{padding:22px 30px 26px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr;gap:24px;}
+  @media(max-width:600px){.brand-spec{grid-template-columns:1fr;gap:18px;}}
+  .swatches{display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);height:46px;margin-top:10px;}
+  .swatches div{flex:1;}
+  .spec-label{font-family:"Space Grotesk",sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .hexrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-family:"Space Grotesk",monospace;font-size:11px;color:var(--muted);}
+  .type-spec b{font-size:15px;}
+  .dir-head{display:flex;align-items:baseline;gap:12px;padding:18px 30px 0;}
+  .dir-head .dno{font-family:"Space Grotesk",monospace;font-size:12px;color:var(--brass);}
+  .dir-head h3{font-size:22px;margin:0;}
+  .dir-rationale{padding:6px 30px 0;color:var(--muted);font-size:14px;}
+  .reco{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;color:#1B5E3A;background:#E3F0E6;padding:4px 10px;border-radius:100px;margin-left:8px;vertical-align:middle;}
+
+  /* ---- closing ---- */
+  .close{padding:70px 0 90px;text-align:center;border-bottom:none;}
+  .close h2{font-size:clamp(28px,4vw,40px);}
+  .close p{max-width:560px;margin:14px auto 0;color:var(--muted);}
+  .signoff{margin-top:34px;font-size:14px;color:var(--muted);}
+
+  .footnote{font-size:12.5px;color:var(--muted);margin-top:22px;line-height:1.5;}
+  a.inline{color:var(--evergreen);}
+
+  @media print{
+    .topbar{display:none;}
+    section{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="row">
+    <div class="brandmark"><span class="dot"></span> Ward End Pharmacy · Rebuild</div>
+    <nav class="navlinks">
+      <a href="#findings">Findings</a>
+      <a href="#services">Services</a>
+      <a href="#questions">Agency Q&amp;A</a>
+      <a href="#next">Next steps</a>
+      <a href="#proposal">Proposal</a>
+      <a href="#branding">Branding</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Website rebuild · Proposal &amp; action plan</div>
+    <h1>Bringing the pharmacy's website <em>back in house.</em></h1>
+    <p class="lede">A plan to take Ward End Pharmacy off the current agency setup and rebuild it as a fast, modern, sales-driving site you own and control — without disrupting prescriptions on day one.</p>
+    <div class="meta">
+      <div><div class="k">Prepared for</div><div class="v">Sheraz Qureshi</div></div>
+      <div><div class="k">Pharmacy</div><div class="v">Ward End Pharmacy, B8 2HB</div></div>
+      <div><div class="k">Current platform</div><div class="v">Project Peach · bewell.uk</div></div>
+      <div><div class="k">Status</div><div class="v">Draft for discussion</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- 1 — FINDINGS -->
+<section id="findings">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">01</span><h2>What's there now</h2></div>
+    <p class="sec-sub">A quick, honest read of the live site so we're starting from facts, not assumptions.</p>
+
+    <p>The current site runs on <strong>Project Peach</strong> — a pharmacy website-and-app platform — set up and managed for you by the agency <strong>bewell.uk</strong>, with prescription ordering handled through the <strong>BeWell app</strong>. It does the basics: prescription ordering, appointment booking, customer logins, a service directory, NHS health content, and the required compliance details (GPhC premises 1099287, superintendent listed). It works. The problem isn't that it's broken — it's that it's generic.</p>
+
+    <div class="grid2" style="margin-top:24px;">
+      <div class="card good"><h3>What's working</h3><p>Prescription ordering and the app, booking, logins, a structured service list, multilingual toggle, and correct regulatory footer. These are real assets worth protecting through any move.</p></div>
+      <div class="card warn"><h3>Reads as a template</h3><p>Stock copy ("We are dedicated to providing the best healthcare services…"), no distinct Ward End voice, nothing on your 20+ years locally, the languages spoken, or why a patient picks you over Boots or Pharmacy2U.</p></div>
+      <div class="card warn"><h3>Weak commercial funnels</h3><p>Travel, weight management, Pharmacy First and vaccinations are list items, not proper landing pages with eligibility, pricing, FAQs and a clear booking path. The money-making services aren't being sold.</p></div>
+      <div class="card warn"><h3>A services mismatch</h3><p>The "About" text advertises allergy testing, ear microsuction, blood testing, addiction clinics, health screening and more — none of which have pages. Either you offer them and they're hidden, or you don't and they should go.</p></div>
+    </div>
+
+    <div class="stack-note">
+      <b>The one thing to understand before anything else:</b> there are two layers here. The <b>public website</b> (pages, copy, design) is easy to rebuild and improve. The <b>transactional layer</b> (prescription ordering, the app, patient accounts, booking) lives inside Project Peach and holds patient data — that part needs careful handling, not a quick clone. The whole plan below is built around that distinction.
+    </div>
+  </div>
+</section>
+
+<!-- 2 — SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">02</span><h2>Services audit</h2></div>
+    <p class="sec-sub">What the site currently lists versus what's only mentioned in passing. Before we design anything, you confirm what you actually offer today — this list becomes the spine of the new site.</p>
+
+    <div class="ledger">
+      <div class="ledger-group">
+        <div class="ledger-title">Pharmacy First — NHS (has live pages)</div>
+        <div class="lrow"><span class="name">Earache / ear infection</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Impetigo</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Infected insect bites</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Shingles</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Sinusitis</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Sore throat</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">UTIs (women)</span><span class="pill live">Live page</span></div>
+      </div>
+      <div class="ledger-group">
+        <div class="ledger-title">Private services (has live pages)</div>
+        <div class="lrow"><span class="name">Travel clinic &amp; vaccines</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Weight loss / management</span><span class="pill confirm">Confirm wording</span></div>
+        <div class="lrow"><span class="name">Private flu vaccination</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Meningitis ACWY</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Chlamydia screening</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Emergency hormonal contraception</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Inhaler technique</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Prescription delivery &amp; dispensing</span><span class="pill live">Live page</span></div>
+      </div>
+      <div class="ledger-group">
+        <div class="ledger-title">NHS services (has live pages)</div>
+        <div class="lrow"><span class="name">Blood pressure check</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Flu vaccination</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">NHS contraception service</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">New Medicine Service</span><span class="pill live">Live page</span></div>
+        <div class="lrow"><span class="name">Repeat prescriptions</span><span class="pill live">Live page</span></div>
+      </div>
+      <div class="ledger-group">
+        <div class="ledger-title">Mentioned in "About" copy only — no page, no booking</div>
+        <div class="lrow"><span class="name">Antigen / antibody testing</span><span class="pill confirm">Still offered?</span></div>
+        <div class="lrow"><span class="name">Blood testing</span><span class="pill confirm">Still offered?</span></div>
+        <div class="lrow"><span class="name">Allergy testing</span><span class="pill confirm">Still offered?</span></div>
+        <div class="lrow"><span class="name">Ear microsuction</span><span class="pill confirm">Still offered?</span></div>
+        <div class="lrow"><span class="name">Addiction clinic</span><span class="pill confirm">Still offered?</span></div>
+        <div class="lrow"><span class="name">Health screening</span><span class="pill confirm">Still offered?</span></div>
+        <div class="lrow"><span class="name">Pharmacy for schools</span><span class="pill confirm">Still offered?</span></div>
+        <div class="lrow"><span class="name">Occupational health</span><span class="pill confirm">Still offered?</span></div>
+        <div class="ledger-title" style="padding-top:12px;">Likely additions worth a page</div>
+        <div class="lrow"><span class="name">Hajj / Umrah travel vaccines</span><span class="pill decide">Decision</span></div>
+        <div class="lrow"><span class="name">Earwax / ear care (if microsuction offered)</span><span class="pill decide">Decision</span></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:#7FBF95"></i> Live page on current site</span>
+      <span><i style="background:#D9B65A"></i> Confirm: do you still offer it?</span>
+      <span><i style="background:#A98BC4"></i> A decision for you to make</span>
+    </div>
+
+    <div class="stack-note" style="margin-top:24px;">
+      <b>For every service that stays,</b> we'll need you to confirm a short set of facts so each page can actually convert and stay compliant: NHS or private · walk-in or appointment · price (if private) · eligibility &amp; age limits · which pharmacist provides it · whether online booking is allowed · whether a pre-consultation form is needed. We'll give you a simple one-row-per-service sheet to fill in — that single sheet drives all the service copy.
+    </div>
+  </div>
+</section>
+
+<!-- 3 — AGENCY QUESTIONS -->
+<section id="questions">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">03</span><h2>Questions for the current agency</h2></div>
+    <p class="sec-sub">These are the questions to put to bewell.uk — in writing, by email, so you have a record. The goal is to find out exactly what you own, what you don't, and what happens to prescriptions and patient data if you leave. Resolve all of this <em>before</em> giving any notice.</p>
+
+    <div class="flag">
+      <b>Ask this first, before anything else:</b> "Who is the legal registrant (owner) of the domain wardendpharmacy.com?" Agencies often register the domain in <em>their own</em> account. If the pharmacy isn't the registrant, you don't fully control your own web address yet — and that conversation needs to happen calmly, before they know you're leaving.
+    </div>
+
+    <div class="qblock">
+      <h3><span class="tag">A</span> Ownership &amp; contracts</h3>
+      <ul class="q">
+        <li>Who legally owns the domain wardendpharmacy.com, and is it registered to the pharmacy or to bewell.uk?</li>
+        <li>Is the Project Peach contract held directly by the pharmacy, or by bewell.uk as a reseller on our behalf?</li>
+        <li>What are we contractually tied into, what's the notice period, and are there any exit or offboarding fees?</li>
+        <li>Who owns the website content, page copy, and any custom images created for us?</li>
+      </ul>
+    </div>
+
+    <div class="qblock">
+      <h3><span class="tag">B</span> Domain, DNS &amp; email</h3>
+      <ul class="q">
+        <li>Will you provide the domain auth/EPP code and unlock it for transfer when we request it?</li>
+        <li>Can we have a full export of the current DNS records (A, CNAME, MX, TXT/SPF/DKIM/DMARC)?</li>
+        <li>Who currently hosts the pharmacy email, and does anything about email change if the domain moves?</li>
+      </ul>
+    </div>
+
+    <div class="qblock">
+      <h3><span class="tag">C</span> The platform, the app &amp; patient data</h3>
+      <ul class="q">
+        <li>What exactly does Project Peach run for us — prescription ordering, the app, patient accounts, booking, notifications?</li>
+        <li>If we move the website, what happens to the BeWell app and the patients already using it to order?</li>
+        <li>Can patient accounts and prescription-ordering history be exported, and in what format?</li>
+        <li>What patient data do you hold, where is it stored, and what is deleted or returned to us on termination?</li>
+        <li>Can the Project Peach prescription/booking functions be kept and linked to a new website, or do they only work inside your template?</li>
+      </ul>
+    </div>
+
+    <div class="qblock">
+      <h3><span class="tag">D</span> Search, analytics &amp; Google</h3>
+      <ul class="q">
+        <li>Will you transfer ownership of the Google Business Profile to us (not delete it)?</li>
+        <li>Can we have access to Google Analytics and Search Console, plus any historical traffic data?</li>
+        <li>Are there any third-party tools, plugins or integrations we'd lose by leaving?</li>
+      </ul>
+    </div>
+
+    <div class="qblock">
+      <h3><span class="tag">E</span> Exit &amp; timing</h3>
+      <ul class="q">
+        <li>What's your standard offboarding process and timeline once we give notice?</li>
+        <li>Will prescription ordering keep working during the transition, and for how long after notice?</li>
+        <li>Who is our named contact for the handover, and can we get everything in writing?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 — NEXT STEPS -->
+<section id="next">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">04</span><h2>What you need to do</h2></div>
+    <p class="sec-sub">Your side of the work, in order. Most of this is gathering access and making a few decisions — none of it is technical, and none of it commits you to the rebuild until you're ready.</p>
+
+    <ol class="steps">
+      <li><b>Confirm who owns the domain</b><span>Check the registrar / ask the agency. This is the single most important fact and everything else waits on it.</span></li>
+      <li><b>Gather your logins</b><span>Domain registrar, DNS, current website admin, email hosting, Google Business Profile, Google Analytics — find what you have and note what you're missing.</span></li>
+      <li><b>Request the handover pack in writing</b><span>Send the Section 03 questions to bewell.uk by email. Don't give formal notice until you have the answers.</span></li>
+      <li><b>Decide on the backend</b><span>Keep Project Peach for prescriptions/app/booking and rebuild the website around it (lower risk), or plan to replace it later. We recommend keeping it at launch.</span></li>
+      <li><b>Confirm your services</b><span>Tell us which of the "still offered?" services you actually run, and fill the one-row-per-service sheet for everything that stays.</span></li>
+      <li><b>Provide the pharmacy details</b><span>Opening hours, delivery area, languages spoken, team names/roles, parking/accessibility, and your priorities — which services you most want to grow.</span></li>
+      <li><b>Book a half-day photoshoot</b><span>Real photos of you, the team, the shopfront and consultation room. This is what makes the site trustworthy rather than stock.</span></li>
+      <li><b>Name a sign-off person for compliance</b><span>Someone (likely you) to approve clinical wording, privacy/cookies/terms, and the weight-management page before launch.</span></li>
+    </ol>
+
+    <div class="flag">
+      <b>A note on weight management:</b> the regulators (MHRA &amp; ASA) have been actively penalising pharmacies that advertise prescription weight-loss medicines to the public. The new page will sell the <em>service</em> — assessment, eligibility, monitoring — and must never name or show specific injections, pens or brands. This is the page most likely to attract a complaint, so we'll word it carefully and have it signed off.
+    </div>
+  </div>
+</section>
+
+<!-- 5 — PROPOSAL -->
+<section id="proposal">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">05</span><h2>The proposal</h2></div>
+    <p class="sec-sub">Build a premium, mobile-first website that you own — on your own front end and server — that links into the regulated pharmacy backend rather than trying to rebuild it. Brochure and brand in house; prescriptions and patient data stay on compliant infrastructure.</p>
+
+    <h3 style="font-size:20px;margin:30px 0 10px;">The architecture</h3>
+    <div class="arch">
+      <div class="box ours">
+        <div class="tagline">You own this</div>
+        <h3>Front end + your server</h3>
+        <p>Homepage, every service page, SEO pages, content, design, booking prompts and calls to action. Fast, fully branded, yours to change anytime.</p>
+      </div>
+      <div class="box">
+        <div class="tagline">Specialist platform</div>
+        <h3>Regulated backend</h3>
+        <p>Prescription ordering, the app, patient accounts and booking stay on Project Peach (or an approved alternative). The website links into it.</p>
+      </div>
+    </div>
+
+    <div class="flag">
+      <b>One important caution on "our server":</b> owning the marketing site on your own server is great. But the moment patient-identifiable data (prescription requests, booking details, contact forms with health context) flows through a server you run, the pharmacy takes on the full data-protection and clinical-governance burden — encryption, backups, breach procedures, ICO obligations, uptime. Strong recommendation: <b>host the brochure site yourself; keep anything carrying patient data on the compliant platform.</b> When you send the IT spec, the key question I'll check is whether that server will ever touch patient data.
+    </div>
+
+    <h3 style="font-size:20px;margin:34px 0 8px;">What the build includes</h3>
+    <div class="grid2">
+      <div class="card"><h3>Premium design system</h3><p>A distinct Ward End identity — colour, type, components — in your chosen direction, built mobile-first with a sticky "Order · Book · Call" bar.</p></div>
+      <div class="card"><h3>High-conversion service pages</h3><p>Dedicated pages for the priority earners: Pharmacy First, Travel, Weight Management, Vaccinations, Repeat Prescriptions, Delivery, Blood Pressure.</p></div>
+      <div class="card"><h3>Local SEO</h3><p>Pages built to rank for "pharmacy in Ward End / Washwood Heath", travel vaccines Birmingham, Pharmacy First Birmingham, and more.</p></div>
+      <div class="card"><h3>Backend integration</h3><p>Clean links into prescription ordering, the app and booking, so patients move from marketing to action without friction.</p></div>
+      <div class="card"><h3>Trust &amp; conversion</h3><p>Google reviews, real photography, WhatsApp/call buttons, opening hours, languages spoken, and clear compliance wording throughout.</p></div>
+      <div class="card"><h3>Safe migration</h3><p>DNS mapped and mirrored first, staged cutover, 301 redirects to keep your search rankings, and prescription ordering verified before go-live.</p></div>
+    </div>
+
+    <h3 style="font-size:20px;margin:38px 0 14px;">Roadmap</h3>
+    <div class="phase"><div class="when">Weeks 1–2<small>Gate</small></div><div><h3>Discovery &amp; access</h3><p>Confirm domain ownership, secure all logins, send agency questions, get the handover pack, decide on the backend. Nothing else starts until this is done.</p></div></div>
+    <div class="phase"><div class="when">Weeks 2–3</div><div><h3>Decisions &amp; spec</h3><p>Lock the architecture, finalise the IT spec, confirm services, agree the sitemap, appoint the compliance sign-off, and choose a branding direction.</p></div></div>
+    <div class="phase"><div class="when">Weeks 3–6</div><div><h3>Content, brand &amp; photography</h3><p>Service-by-service copy, the full design system, the photoshoot, and the supporting images and icons.</p></div></div>
+    <div class="phase"><div class="when">Weeks 5–9</div><div><h3>Build</h3><p>Front end on your server, backend links, booking and prescription funnels, SEO pages, analytics, accessibility pass (WCAG 2.2 AA).</p></div></div>
+    <div class="phase"><div class="when">Weeks 9–10</div><div><h3>Migration &amp; launch</h3><p>Mirror DNS, staged cutover, verify email/app/prescriptions/forms before pointing the domain, redirects in place, then go live.</p></div></div>
+    <div class="phase"><div class="when">Ongoing</div><div><h3>Grow</h3><p>Track conversions and rankings, refine funnels, build reviews and local SEO, and revisit bringing more in house once it's earning.</p></div></div>
+
+    <p class="footnote">Indicative timeline assumes the agency cooperates on handover; the Weeks 1–2 gate is the main variable. Commercials (one-off build fee, optional care/hosting retainer, and any third-party platform costs that stay with Project Peach) to be confirmed in a short follow-up once services and backend decisions are locked — they depend directly on those two things.</p>
+  </div>
+</section>
+
+<!-- 6 — BRANDING -->
+<section id="branding">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-no">06</span><h2>Three directions to choose from</h2></div>
+    <p class="sec-sub">All three fit a trusted community pharmacy serving a largely South-Asian, Muslim Birmingham community, and all work with the photography already created. They differ in personality. Pick the one that feels most like Ward End — we build the full system around it.</p>
+
+    <!-- Direction A -->
+    <div class="brand-dir">
+      <div class="dir-head"><span class="dno">A</span><h3>The Apothecary</h3></div>
+      <div class="dir-rationale">Heritage and trust. Leans on your 20+ years as a local institution — established, premium, warm. Serif-led and quietly confident.</div>
+      <div class="brand-mock" style="background:#F3EEE2;color:#1B211D;font-family:'Inter',sans-serif;">
+        <div class="nav"><span class="logo" style="font-family:'Fraunces',serif;color:#123A30;">Ward End Pharmacy</span><span class="navset" style="color:#4a4438;"><span>Services</span><span>Travel</span><span>Order</span></span></div>
+        <h3 class="bh" style="font-family:'Fraunces',serif;color:#123A30;">Your family pharmacy on Washwood Heath Road, for over 20 years.</h3>
+        <p class="bp" style="color:#5a5446;">Prescriptions, Pharmacy First, travel vaccines and private clinics — close to home, in a language you're comfortable with.</p>
+        <div class="brand-btns">
+          <span class="bbtn" style="background:#123A30;color:#F3EEE2;">Order a prescription</span>
+          <span class="bbtn ghost" style="color:#123A30;">Book a service</span>
+        </div>
+      </div>
+      <div class="brand-spec">
+        <div>
+          <div class="spec-label">Palette</div>
+          <div class="swatches"><div style="background:#123A30;"></div><div style="background:#B5863B;"></div><div style="background:#D8C9A6;"></div><div style="background:#F3EEE2;"></div><div style="background:#1B211D;"></div></div>
+          <div class="hexrow"><span>#123A30</span><span>#B5863B</span><span>#D8C9A6</span><span>#F3EEE2</span><span>#1B211D</span></div>
+        </div>
+        <div class="type-spec">
+          <div class="spec-label">Type</div>
+          <p style="margin:8px 0 0;font-size:14px;"><b style="font-family:'Fraunces',serif;font-size:18px;">Fraunces</b> display — warm, characterful serif.<br><b style="font-weight:600;">Inter</b> body — clean and legible.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direction B -->
+    <div class="brand-dir">
+      <div class="dir-head"><span class="dno">B</span><h3>The Clinic</h3><span class="reco">Best fit for the current photography</span></div>
+      <div class="dir-rationale">Modern private-healthcare feel. Crisp, calm, app-like — signals clinical quality and efficiency. Closest match to the clean, sage-and-white images already made.</div>
+      <div class="brand-mock" style="background:#FFFFFF;color:#0B1F1D;font-family:'Inter',sans-serif;border-bottom:1px solid #E6EFE7;">
+        <div class="nav"><span class="logo" style="color:#0E5C54;">Ward End <span style="font-weight:400;color:#0B1F1D;">Pharmacy</span></span><span class="navset" style="color:#4d5a57;"><span>Services</span><span>Travel</span><span>Order</span></span></div>
+        <h3 class="bh" style="color:#0B1F1D;letter-spacing:-0.02em;">Modern pharmacy care, minutes from your door.</h3>
+        <p class="bp" style="color:#4d5a57;">Order prescriptions, book Pharmacy First, travel vaccines and private clinics — quick, clinical, and close to home.</p>
+        <div class="brand-btns">
+          <span class="bbtn" style="background:#0E5C54;color:#fff;">Order a prescription</span>
+          <span class="bbtn ghost" style="color:#0E5C54;">Book a service</span>
+        </div>
+      </div>
+      <div class="brand-spec">
+        <div>
+          <div class="spec-label">Palette</div>
+          <div class="swatches"><div style="background:#0E5C54;"></div><div style="background:#2DB39A;"></div><div style="background:#E8F5F2;"></div><div style="background:#FFFFFF;"></div><div style="background:#0B1F1D;"></div></div>
+          <div class="hexrow"><span>#0E5C54</span><span>#2DB39A</span><span>#E8F5F2</span><span>#FFFFFF</span><span>#0B1F1D</span></div>
+        </div>
+        <div class="type-spec">
+          <div class="spec-label">Type</div>
+          <p style="margin:8px 0 0;font-size:14px;"><b style="font-family:'Space Grotesk',sans-serif;font-size:18px;">Space Grotesk</b> display — modern, precise.<br><b style="font-weight:600;">Inter</b> body — neutral and clear.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direction C -->
+    <div class="brand-dir">
+      <div class="dir-head"><span class="dno">C</span><h3>The Neighbourhood</h3></div>
+      <div class="dir-rationale">Warm and community-first. Friendlier, more approachable, leans into family and the local, multilingual character of Ward End. Softer shapes, warmer tones.</div>
+      <div class="brand-mock" style="background:#F6F1E7;color:#24281F;font-family:'Inter',sans-serif;">
+        <div class="nav"><span class="logo" style="font-family:'Newsreader',serif;color:#2F5E4E;">Ward End Pharmacy</span><span class="navset" style="color:#5e5a4e;"><span>Services</span><span>Travel</span><span>Order</span></span></div>
+        <h3 class="bh" style="font-family:'Newsreader',serif;color:#2F5E4E;">The pharmacy that knows your name.</h3>
+        <p class="bp" style="color:#5e5a4e;">Friendly, trusted healthcare for Ward End and Washwood Heath — prescriptions, clinics and advice, however you prefer to talk to us.</p>
+        <div class="brand-btns">
+          <span class="bbtn" style="background:#C9743C;color:#fff;">Order a prescription</span>
+          <span class="bbtn ghost" style="color:#2F5E4E;">Book a service</span>
+        </div>
+      </div>
+      <div class="brand-spec">
+        <div>
+          <div class="spec-label">Palette</div>
+          <div class="swatches"><div style="background:#2F5E4E;"></div><div style="background:#C9743C;"></div><div style="background:#A9C0A4;"></div><div style="background:#F6F1E7;"></div><div style="background:#24281F;"></div></div>
+          <div class="hexrow"><span>#2F5E4E</span><span>#C9743C</span><span>#A9C0A4</span><span>#F6F1E7</span><span>#24281F</span></div>
+        </div>
+        <div class="type-spec">
+          <div class="spec-label">Type</div>
+          <p style="margin:8px 0 0;font-size:14px;"><b style="font-family:'Newsreader',serif;font-size:18px;">Newsreader</b> display — warm, editorial.<br><b style="font-weight:600;">Inter</b> body — approachable and clear.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="footnote" style="margin-top:26px;">These are directions, not final logos. Once you pick one, the next deliverable is a proper logo, the full component set, and one fully-designed homepage to approve before we build the rest. My steer: <strong>Direction B</strong> if you want to look like the most modern, professional pharmacy in the area and lean on the clean imagery you already have; <strong>Direction A</strong> if you'd rather lead on heritage and trust.</p>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <div class="wrap">
+    <h2>Ready when you are.</h2>
+    <p>The first move is small and risk-free: confirm who owns the domain and send the agency questions. Everything else follows from there — and nothing touches the live site until you've said yes.</p>
+    <div class="signoff">Prepared for Sheraz Qureshi · Ward End Pharmacy · Draft for discussion</div>
+  </div>
+</section>
+
+</body>
+</html>
